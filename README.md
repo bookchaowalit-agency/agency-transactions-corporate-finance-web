@@ -4,7 +4,7 @@ Static showcase site for the Transactions & Corporate Finance vertical of Solo E
 testing only: one home page and one service page, built from data in `lib/`.
 
 - Visual world: Deal room evidence board
-- Vercel project: `solo-agency-transactions-corporate-finance` (live: https://solo-agency-transactions-corporate.vercel.app, deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`)
+- Vercel project: `solo-agency-transactions-corporate-finance` (live: https://solo-agency-transactions-corporate.vercel.app, Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/technical-commercial-diligence/`
 - Commercial status: `target` / P2 (เตรียมไว้ใน portfolio)
 - No database, authentication, API, payment, lead form or customer data.
