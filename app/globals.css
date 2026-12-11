@@ -351,3 +351,76 @@ a { color: inherit; }
   .dr-files li { grid-template-columns: 52px minmax(0, 1fr); padding: 0 14px; }
   .dr-doc-body { padding: 20px 16px 24px; }
 }
+
+/* Identity round 2 (2026-12-11): its own mark (a folder with a lime index tab), folder-tab nav, a lime "file"
+   button with a dark tab notch, the problem heading marked with a highlighter like a flagged fact, an evidence
+   board (folders, a marked-up document, a bridge chart) as Exhibit A, and a lime-edged app bar and footer.
+   Replaces the shared number box, nav, button and heading style. */
+.site-mark { display: inline-flex; flex: none; }
+.site-mark svg { display: block; width: 46px; height: 46px; }
+.site-mark-sm svg { width: 26px; height: 26px; }
+.mk-folder { fill: var(--panel); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.mk-tab { fill: var(--accent); }
+.mk-sheet { fill: var(--ink); }
+.mk-sheet-line { stroke: var(--bg); stroke-width: 1.5; }
+.mk-label { fill: var(--accent); }
+.pseo-header .site-mark svg { width: 40px; height: 40px; }
+
+/* Header: an app bar closed by a lime rule; nav as folder tabs standing on it. */
+.dr-shell .dr-header { align-items: flex-end; padding-bottom: 0; border-bottom: 3px solid var(--accent); }
+.dr-shell .dr-header .brand { padding-bottom: 12px; }
+.dr-shell .dr-header .brand strong { font-family: var(--mono); font-size: 16px; letter-spacing: .02em; }
+.dr-tabs { align-self: flex-end; gap: 6px !important; }
+.dr-shell .dr-tabs a { gap: 8px; min-height: 46px; padding: 0 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; font-weight: 600; text-decoration: none; }
+.dr-shell .dr-tabs a span { color: var(--accent-text, var(--accent)); font-family: var(--mono); font-size: 12px; }
+.dr-shell .dr-tabs a:hover { color: var(--color-accent-fg); background: var(--accent); border-color: var(--accent); }
+.dr-shell .dr-tabs a:hover span { color: var(--color-accent-fg); }
+.dr-shell .dr-ticker { border-top: 0; }
+
+/* Button: a lime file card with a dark tab notch. */
+.dr-shell .primary-link { position: relative; gap: 14px; min-height: 50px; padding: 0 22px 0 30px; color: var(--color-accent-fg); background: var(--accent); border: 0; border-radius: 2px 10px 10px 2px; font-family: var(--mono); font-size: 15px; font-weight: 700; text-decoration: none; }
+.dr-shell .primary-link::before { position: absolute; top: 10px; bottom: 10px; left: 10px; width: 6px; background: var(--color-accent-fg); border-radius: 2px; content: ''; }
+.dr-shell .primary-link:hover { color: var(--color-accent-fg); background: var(--inverse); }
+.dr-shell .readiness-note .readiness-link { padding: 0 14px; color: var(--color-accent-fg); background: var(--accent); border-radius: 2px 8px 8px 2px; text-decoration: none; }
+
+/* Headings: the problem heading is highlighted like a flagged fact; other document headings get a lime index tick. */
+.dr-shell .dr-doc h2.dr-marked span { padding: 2px 10px; color: var(--color-accent-fg); background: var(--accent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dr-shell .dr-doc h2:not(.dr-marked)::before { display: inline-block; width: 14px; height: 14px; margin-right: 14px; background: var(--accent); border-radius: 2px 6px 2px 2px; content: ''; vertical-align: .1em; }
+
+/* Exhibit A. */
+@media (min-width: 1001px) { .dr-shell .dr-cover .dr-doc-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dr-shell .dr-exhibit .eb-art { min-height: 0; padding: 12px; }
+.eb-art svg { display: block; width: 100%; height: auto; }
+.eb-hatch { stroke: var(--accent); stroke-width: 2; }
+.eb-folder { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.eb-folder-on { stroke: var(--accent); stroke-width: 2; }
+.eb-fno { fill: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.eb-fno-on { fill: var(--accent); }
+.eb-fline { stroke: var(--line); stroke-width: 3; }
+.eb-fline-on { stroke: var(--accent); stroke-width: 3; }
+.eb-link { fill: none; stroke: var(--accent); stroke-width: 2; }
+.eb-doc { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.eb-doc-h { fill: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+.eb-rule { stroke: var(--line); stroke-width: 1.5; }
+.eb-fact { fill: var(--accent); }
+.eb-assume { stroke: var(--accent); stroke-width: 1; }
+.eb-gap { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.eb-flag { fill: none; stroke: var(--accent); stroke-width: 2; }
+.eb-flag-t { fill: var(--accent); font-family: var(--mono); font-size: 15px; font-weight: 700; }
+.eb-dash { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.eb-bar-fact { fill: var(--accent); }
+.eb-bar-assume { stroke: var(--accent); stroke-width: 1.5; }
+.eb-bar-gap { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.eb-leg { fill: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 600; }
+.eb-leg-mono { fill: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+
+/* Footer: a folder-tab edge on top. */
+.dr-shell .dr-footer { position: relative; margin-top: 18px; padding-top: 22px; border-top: 3px solid var(--accent); }
+.dr-shell .dr-footer::before { position: absolute; top: -17px; left: 0; width: 120px; height: 14px; background: var(--accent); border-radius: 8px 8px 0 0; content: ''; }
+.dr-footer-name { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+
+@media (max-width: 650px) {
+  .dr-shell .dr-header { align-items: flex-start; }
+  .dr-tabs { margin-left: 0 !important; }
+  .dr-shell .dr-tabs a { padding: 0 10px; }
+}

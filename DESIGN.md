@@ -8,6 +8,17 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+- **Mark**: a data-room folder with a lime index tab and filed sheets, `components/site-mark.tsx` (also service pages, footer).
+- **Header**: an app bar closed by a 3px lime rule; the nav is folder tabs (2.0 / 4.0 / 5.0) standing on it. **Footer**: lime rule with a folder tab on top.
+- **Button**: lime file card with a dark tab notch, mono label; the readiness link is a small lime card.
+- **Headings**: the problem heading is highlighted in lime like a flagged fact; other document headings carry a lime index tick.
+- **Hero artifact (Exhibit A)**: `components/evidence-board.tsx` — indexed folders, an open document with lines marked fact (solid) / assumption (hatched) / gap (dashed, with a ? flag) and a bridge chart of floating bars without figures, with a Thai legend. No deal, value or party is shown.
+
 ## Signature artifact
 
 Diligence begins where the evidence boundary is explicit.

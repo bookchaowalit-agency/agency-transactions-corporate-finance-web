@@ -8,6 +8,8 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+import { SiteMark } from '@/components/site-mark';
+import { EvidenceBoard } from '@/components/evidence-board';
 
 // Data-room index: a status ticker under the header, a folder tree on the left that links to every document,
 // and the copy filed as numbered documents in the right pane (0.0 ภาพรวม, 1.0 โจทย์, 2.0 ข้อเสนอ, 2.1 ขอบเขต ...).
@@ -37,16 +39,6 @@ function Doc({ id, no, name, labelledBy, className = '', children }: { id: strin
   );
 }
 
-function EvidenceBoard() {
-  return (
-    <div className="artifact artifact-dealroom" aria-hidden="true">
-      <div className="dealroom-ticker"><strong>FACT</strong><span>ASSUMPTION</span><em>GAP</em></div>
-      <div className="dealroom-bars"><i><b>ข้อเท็จจริง</b></i><i><b>สมมติฐาน</b></i><i><b>ช่องว่าง</b></i></div>
-      <small>DILIGENCE / TRACEABLE</small>
-    </div>
-  );
-}
-
 export default function HomePage() {
   const readiness = readinessCopy(site.status);
   // Widened so the same page compiles for every vertical, whatever its status literal.
@@ -57,10 +49,10 @@ export default function HomePage() {
     <div className={`site-shell dr-shell archetype-${site.design.archetype}`} data-site={site.slug}>
       <header className="site-header dr-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
+          <SiteMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="dr-tabs"><a href="#offer"><span aria-hidden="true">2.0</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">4.0</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">5.0</span>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="dr-room">
@@ -102,7 +94,7 @@ export default function HomePage() {
             </Doc>
 
             <Doc id="problem" no="1.0" name="โจทย์" labelledBy="dr-problem">
-              <h2 id="dr-problem">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+              <h2 id="dr-problem" className="dr-marked"><span>โจทย์ที่ต้องทำให้เห็นชัด</span></h2>
               <p className="dr-finding">{site.problem}</p>
             </Doc>
 
@@ -149,7 +141,7 @@ export default function HomePage() {
               </div>
             </Doc>
 
-            <footer className="site-footer dr-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+            <footer className="site-footer dr-footer"><span className="dr-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
           </div>
         </div>
       </main>
