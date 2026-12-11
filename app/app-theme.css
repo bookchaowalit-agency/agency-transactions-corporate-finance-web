@@ -1,0 +1,25 @@
+/*
+ * Transactions & Corporate Finance visual world (midnight board / ledger green / deal markers), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #101923;
+  --color-surface: #172936;
+  --color-fg: #f0f4ea;
+  --color-fg-muted: #a9b7b0;
+  --color-accent: #c8f34b;
+  --color-accent-fg: #101923;
+  --color-border: #354554;
+  --color-focus: #c8f34b;
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+  /* 2026-11-18 review: focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
+  --focus: #c8f34b;
+  --accent-text: #c8f34b;
+}
