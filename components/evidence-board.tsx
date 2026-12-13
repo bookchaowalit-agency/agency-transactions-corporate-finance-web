@@ -20,7 +20,7 @@ export function EvidenceBoard() {
 
         {/* open document */}
         <rect x="174" y="14" width="292" height="190" rx="3" className="eb-doc" />
-        <text x="190" y="38" className="eb-doc-h">2.0 / DILIGENCE</text>
+        <text x="190" y="38" className="eb-doc-h">2.0</text>
         <line x1="190" y1="48" x2="450" y2="48" className="eb-rule" />
         {[0, 1, 2].map((i) => <rect key={`f${i}`} x="190" y={60 + i * 18} width={[220, 180, 240][i]} height="8" rx="1" className="eb-fact" />)}
         {[0, 1].map((i) => <rect key={`a${i}`} x="190" y={118 + i * 18} width={[200, 150][i]} height="8" rx="1" fill="url(#eb-hatch)" className="eb-assume" />)}

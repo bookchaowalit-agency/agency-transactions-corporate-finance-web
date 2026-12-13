@@ -64,7 +64,7 @@ export default function HomePage() {
 
         <div className="dr-layout">
           <nav className="dr-tree" aria-label="ดัชนีห้องข้อมูล">
-            <p className="dr-tree-head" aria-hidden="true"><span lang="en">Data room</span><b>{String(site.number).padStart(2, '0')}</b></p>
+            <p className="dr-tree-head" aria-hidden="true"><b>{String(site.number).padStart(2, '0')}</b></p>
             <ol>
               {index.map((item) => (
                 <li key={item.no} className={item.child ? 'dr-tree-child' : undefined}>
