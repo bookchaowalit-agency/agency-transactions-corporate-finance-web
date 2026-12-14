@@ -13,7 +13,7 @@
 
 Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
 
-- **Mark**: a data-room folder with a lime index tab and filed sheets, `components/site-mark.tsx` (also service pages, footer).
+- **Mark**: a data-room folder with a lime index tab and filed sheets, `components/site-mark.tsx` (home page header and footer; the service pages keep the shared number box for now).
 - **Header**: an app bar closed by a 3px lime rule; the nav is folder tabs (2.0 / 4.0 / 5.0) standing on it. **Footer**: lime rule with a folder tab on top.
 - **Button**: lime file card with a dark tab notch, mono label; the readiness link is a small lime card.
 - **Headings**: the problem heading is highlighted in lime like a flagged fact; other document headings carry a lime index tick.
