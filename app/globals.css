@@ -430,3 +430,10 @@ a { color: inherit; }
   .dr-tabs { margin-left: 0 !important; }
   .dr-shell .dr-tabs a { padding: 0 10px; }
 }
+
+/* Short lists the home page shows inside its statement rows. */
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+
+/* Narrow screens: the headline comes first. The header tabs still jump to the sections, so the index tree is left out. */
+@media (max-width: 820px) { .dr-shell .dr-tree { display: none; } }

@@ -3,13 +3,13 @@ export const site = {
   "slug": "transactions-corporate-finance",
   "name": "Transactions & Corporate Finance",
   "thaiName": "ธุรกรรมและการเงินองค์กร",
-  "buyer": "Owner, CEO, CFO และผู้ซื้อกิจการ",
-  "promise": "ทำให้การซื้อขาย ระดมทุน และปรับโครงสร้างตัดสินใจจากข้อมูลที่ตรวจได้",
-  "problem": "การประเมินกิจการมี facts, assumptions และ gaps ปะปนกันจนตัดสินใจได้ยาก",
-  "offer": "Technical and commercial diligence",
-  "offerDetail": "ตรวจระบบหรือความเสี่ยงหนึ่งด้าน พร้อมแยก fact, assumption, gap และคำถามที่ต้องปิด",
-  "fit": "เริ่มจาก diligence ที่ต่อยอดจาก Technology หรือ Cyber และใช้ qualified partner เมื่อจำเป็น",
-  "cta": "ดู diligence scope",
+  "buyer": "เจ้าของกิจการ CEO CFO และผู้ซื้อกิจการ",
+  "promise": "ก่อนซื้อขายหรือระดมทุน รู้ว่าข้อไหนจริง ข้อไหนแค่สันนิษฐาน",
+  "problem": "ข้อเท็จจริง ข้อสันนิษฐาน และเรื่องที่ยังไม่รู้ ปนกันจนตัดสินใจยาก",
+  "offer": "ตรวจสอบกิจการด้านเทคนิคและการค้า",
+  "offerDetail": "ตรวจระบบหรือความเสี่ยงทีละหนึ่งด้าน แยกข้อเท็จจริง ข้อสันนิษฐาน ช่องว่าง และคำถามที่ต้องหาคำตอบ",
+  "fit": "วางแผนเริ่มจากการตรวจด้านเทคโนโลยีหรือความปลอดภัยไซเบอร์ และใช้ผู้เชี่ยวชาญที่มีคุณสมบัติเมื่อจำเป็น",
+  "cta": "ดูว่าตรวจอะไรบ้าง",
   "scope": [
     "M&A",
     "Valuation",
@@ -17,7 +17,15 @@ export const site = {
     "Fundraising",
     "Restructuring"
   ],
-  "asset": "Deal flow · transaction history · owner and investor relationships",
+  // Thai wording for the pages. `scope` stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "M&A",
+    "การประเมินมูลค่า",
+    "Due diligence",
+    "การระดมทุน",
+    "การปรับโครงสร้างกิจการ"
+  ],
+  "asset": "ดีลที่เข้ามา ประวัติธุรกรรม และความสัมพันธ์กับเจ้าของกิจการและนักลงทุน",
   "stage": "P2",
   "status": "target",
   "design": {
@@ -27,8 +35,8 @@ export const site = {
     "motif": "dealroom",
     "world": "Deal room evidence board",
     "material": "midnight board / ledger green / deal markers",
-    "thesis": "แยก fact, assumption และ gap ให้การตัดสินใจเรื่องกิจการเดินหน้าโดยไม่หลอกตัวเอง",
-    "artifactCaption": "Diligence begins where the evidence boundary is explicit.",
+    "thesis": "แยกข้อเท็จจริง ข้อสันนิษฐาน และช่องว่าง ก่อนตัดสินใจเรื่องกิจการ",
+    "artifactCaption": "การตรวจสอบเริ่มจากบอกให้ชัดว่ามีหลักฐานถึงแค่ไหน",
     "colors": {
       "bg": "#101923",
       "ink": "#f0f4ea",
