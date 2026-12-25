@@ -310,6 +310,7 @@ a { color: inherit; }
 
 .dr-sub { min-width: 0; margin-top: 28px; background: var(--bg); border: 1px solid var(--line); scroll-margin-top: 16px; }
 .dr-sub h3 { margin: 0; padding: 16px 18px 0; font-size: 17px; font-weight: 700; line-height: 1.6; }
+.dr-sub > .plain-list { margin: 10px 0 0; padding: 0 18px 18px 36px; }
 .dr-sub > p:not(.dr-docbar) { margin: 8px 0 0; padding: 0 18px 18px; color: var(--ink); font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
 .dr-sub .dr-docbar > span { color: var(--ink); background: transparent; border: 1px solid var(--accent); }
 .dr-sub-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
@@ -430,3 +431,10 @@ a { color: inherit; }
   .dr-tabs { margin-left: 0 !important; }
   .dr-shell .dr-tabs a { padding: 0 10px; }
 }
+
+/* Short lists the home page shows inside its statement rows. */
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+
+/* Narrow screens: the headline comes first. The header tabs still jump to the sections, so the index tree is left out. */
+@media (max-width: 820px) { .dr-shell .dr-tree { display: none; } }

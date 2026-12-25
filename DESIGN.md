@@ -21,7 +21,7 @@ Own mark, header, nav, button, heading style and hero drawing, so the site no lo
 
 ## Signature artifact
 
-Diligence begins where the evidence boundary is explicit.
+การตรวจสอบเริ่มจากบอกให้ชัดว่ามีหลักฐานถึงแค่ไหน
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
@@ -30,12 +30,12 @@ Artifact ใช้ geometry ที่อธิบายภาษาของ ver
 หน้าแรกเป็นดัชนีห้องข้อมูล (data room index): แถบ ticker สถานะใต้ header, ต้นไม้โฟลเดอร์ด้านซ้าย (sticky) ที่ลิงก์ไปทุกเอกสาร และเนื้อหาจัดเป็นเอกสารเลขข้อในช่องขวา (`app/page.tsx`, CSS `.dr-*` ใน `app/globals.css`)
 
 - Ticker: buyer / offer / สถานะ (มีจุดสถานะ) แทนแถว signal 3 ช่อง
-- ต้นไม้ดัชนี (`nav` "ดัชนีห้องข้อมูล"): 0.0 ภาพรวม, 1.0 โจทย์, 2.0 ข้อเสนอ, 2.1 ขอบเขต, 2.2 สิ่งที่ต้อง build, 2.3 fit ตอนนี้, 3.0 ขั้นตอน, 4.0 สถานะ ป้ายเป็นภาษาไทยเหมือนเมนูหลัก
+- ต้นไม้ดัชนี (`nav` "ดัชนีห้องข้อมูล"): 0.0 ภาพรวม, 1.0 โจทย์, 2.0 ข้อเสนอ, 2.1 ขอบเขต, 2.2 สิ่งที่จะได้, 2.3 สิ่งที่เรายังไม่อ้าง, 3.0 ขั้นตอน, 4.0 สถานะ ป้ายเป็นภาษาไทยเหมือนเมนูหลัก
 - 0.0 (`#top`): promise (h1), thesis, CTA, ลิงก์ service page และ artifact เป็น Exhibit A
 - 1.0: problem เป็น finding มีเส้นเน้นซ้าย
-- 2.0 (`#offer`): offer, offerDetail; 2.1 scope เป็นรายการไฟล์ 2.1.1–2.1.5; 2.2 asset และ 2.3 fit เป็นเอกสารย่อยคู่กัน
+- 2.0 (`#offer`): offer, offerDetail; 2.1 scope เป็นรายการไฟล์ 2.1.1–2.1.5; 2.2 สิ่งที่จะได้ และ 2.3 สิ่งที่เรายังไม่อ้าง เป็นเอกสารย่อยคู่กัน
 - 3.0 (`#flow`): FlowDiagram; 4.0 (`#readiness`): readiness note และลิงก์ portfolio หนึ่งลิงก์
-- จอแคบ: ต้นไม้ไม่ sticky และเรียง 2 คอลัมน์เหนือเอกสาร, ticker เรียงเป็นแถว
+- จอแคบ (≤ 820px): ซ่อนต้นไม้ดัชนีให้หัวข้อมาก่อน, ticker เรียงเป็นแถว
 
 ## Boundaries
 

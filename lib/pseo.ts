@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "technical-commercial-diligence",
-  "name": "Technical and commercial diligence",
-  "title": "Technical & Commercial Diligence สำหรับการตัดสินใจธุรกรรม",
-  "description": "ตรวจระบบหรือความเสี่ยงหนึ่งด้าน โดยแยก fact, assumption, gap และคำถามที่ต้องปิด",
-  "intent": "ต้องการเข้าใจ technology, operations หรือ commercial risk ก่อนซื้อขาย ระดมทุน หรือปรับโครงสร้าง",
-  "buyer": "Owner, CEO, CFO และผู้ซื้อกิจการ",
-  "context": "เริ่มจาก diligence scope ที่แคบและ evidence room ที่ได้รับอนุญาต โดยใช้ qualified partner เมื่อเรื่องอยู่นอกขอบเขต",
+  "name": "ตรวจสอบกิจการด้านเทคนิคและการค้า",
+  "title": "ตรวจสอบกิจการด้านเทคนิคและการค้า ก่อนตัดสินใจทำดีล",
+  "description": "ตรวจระบบหรือความเสี่ยงทีละหนึ่งด้าน แยกข้อเท็จจริง ข้อสันนิษฐาน ช่องว่าง และคำถามที่ต้องหาคำตอบ",
+  "intent": "อยากเข้าใจความเสี่ยงด้านเทคโนโลยี การดำเนินงาน หรือการค้า ก่อนซื้อขาย ระดมทุน หรือปรับโครงสร้าง",
+  "buyer": "เจ้าของกิจการ CEO CFO และผู้ซื้อกิจการ",
+  "context": "เริ่มจากขอบเขตตรวจที่แคบ และเอกสารที่เจ้าของอนุญาตให้ดู เรื่องนอกขอบเขตใช้ผู้เชี่ยวชาญที่มีคุณสมบัติ",
   "workflow": [
-    "กำหนด transaction question และ materiality threshold",
-    "ตรวจ source, assumption, dependency และ missing evidence",
-    "จัด risk register พร้อม owner และคำถามที่ต้องปิด",
-    "ส่ง diligence memo ที่แยก fact กับ interpretation ชัดเจน"
+    "ตั้งคำถามของดีล และกำหนดว่าเรื่องใหญ่แค่ไหนถึงนับว่าสำคัญ",
+    "ตรวจแหล่งข้อมูล ข้อสันนิษฐาน สิ่งที่ต้องพึ่งพา และหลักฐานที่ขาด",
+    "ทำทะเบียนความเสี่ยง พร้อมผู้รับผิดชอบและคำถามที่ต้องหาคำตอบ",
+    "ส่งบันทึกผลตรวจที่แยกข้อเท็จจริงกับความเห็นชัดเจน"
   ],
   "deliverables": [
-    "diligence scope และ request list",
-    "fact/assumption/gap register",
-    "risk and dependency map",
-    "decision memo และ follow-up questions"
+    "ขอบเขตการตรวจและรายการเอกสารที่ขอ",
+    "ทะเบียนข้อเท็จจริง ข้อสันนิษฐาน และช่องว่าง",
+    "แผนผังความเสี่ยงและสิ่งที่ต้องพึ่งพา",
+    "บันทึกประกอบการตัดสินใจและคำถามที่ต้องตามต่อ"
   ],
   "evidence": [
-    "ไม่อ้าง valuation, investment advice หรือการรับประกันดีล",
-    "ไม่เปิดเผย transaction records หรือข้อมูลบริษัทใน public page",
-    "งานกฎหมาย บัญชี และการเงินใช้ผู้เชี่ยวชาญที่มีคุณสมบัติเหมาะสม"
+    "บริการแรกนี้ไม่รวมการประเมินมูลค่ากิจการ ไม่ให้คำแนะนำการลงทุน และไม่รับประกันว่าดีลจะสำเร็จ",
+    "ไม่เปิดเผยข้อมูลธุรกรรมหรือข้อมูลบริษัทบนเว็บนี้",
+    "งานกฎหมาย บัญชี และการเงินให้ผู้เชี่ยวชาญที่มีคุณสมบัติทำ"
   ],
-  "readiness": "ต้องมี transaction lead, finance/technical reviewer, confidentiality boundary และ partner handoff ก่อนเริ่มงาน",
+  "readiness": "จะเริ่มรับงานเมื่อมีผู้นำงานธุรกรรม ผู้ตรวจด้านการเงินและเทคนิค ข้อตกลงรักษาความลับ ช่องทางส่งต่อให้พันธมิตร และตัวอย่างผลงานจริง",
   "agencySlug": "transactions-corporate-finance",
   "agencyName": "Transactions & Corporate Finance",
   "agencyThaiName": "ธุรกรรมและการเงินองค์กร",
