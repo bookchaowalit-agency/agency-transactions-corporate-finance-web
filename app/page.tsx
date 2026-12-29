@@ -20,8 +20,8 @@ const index = [
   { no: '1.0', name: 'โจทย์', href: '#problem' },
   { no: '2.0', name: 'ข้อเสนอ', href: '#offer' },
   { no: '2.1', name: 'ขอบเขต', href: '#scope', child: true },
-  { no: '2.2', name: 'สิ่งที่ต้อง build', href: '#asset', child: true },
-  { no: '2.3', name: 'fit ตอนนี้', href: '#fit', child: true },
+  { no: '2.2', name: 'สิ่งที่จะได้', href: '#asset', child: true },
+  { no: '2.3', name: 'ยังไม่อ้าง', href: '#fit', child: true },
   { no: '3.0', name: 'ขั้นตอน', href: '#flow' },
   { no: '4.0', name: 'สถานะ', href: '#readiness' },
 ];
@@ -56,9 +56,9 @@ export default function HomePage() {
       </header>
 
       <main id="main-content" className="dr-room">
-        <dl className="dr-ticker" aria-label="ขอบเขตของ vertical">
+        <dl className="dr-ticker" aria-label="สรุปบริการ">
           <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-          <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+          <div><dt>บริการแรก</dt><dd>{site.offer}</dd></div>
           <div className="dr-ticker-status"><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
         </dl>
 
@@ -85,39 +85,40 @@ export default function HomePage() {
                 </div>
                 {/* No portfolio link here: the status document below holds the page's one link to it (pSEO plan). */}
                 {locked ? <p className="locked-note">{site.fit}</p> : null}
-                <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+                <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
               </div>
               <figure className="dr-exhibit">
                 <EvidenceBoard />
-                <figcaption><span className="dr-exhibit-no" aria-hidden="true">Exhibit A</span><span lang="en">{site.design.artifactCaption}</span></figcaption>
+                <figcaption><span className="dr-exhibit-no" aria-hidden="true">Exhibit A</span><span>{site.design.artifactCaption}</span></figcaption>
               </figure>
             </Doc>
 
             <Doc id="problem" no="1.0" name="โจทย์" labelledBy="dr-problem">
-              <h2 id="dr-problem" className="dr-marked"><span>โจทย์ที่ต้องทำให้เห็นชัด</span></h2>
+              <h2 id="dr-problem" className="dr-marked"><span>ปัญหาที่อยากช่วยแก้</span></h2>
               <p className="dr-finding">{site.problem}</p>
             </Doc>
 
             <Doc id="offer" no="2.0" name="ข้อเสนอ" labelledBy="dr-offer">
               <h2 id="dr-offer">{site.offer}</h2>
               <p className="dr-lede">{site.offerDetail}</p>
+              <p className="dr-lede">{site.fit}</p>
               <div id="scope" className="dr-sub">
                 <DocBar no="2.1" name="ขอบเขต" />
-                <h3>ขอบเขตตั้งต้น</h3>
+                <h3>ขอบเขตที่วางแผนไว้</h3>
                 <ol className="dr-files">
-                  {site.scope.map((item, i) => <li key={item}><span className="dr-file-no" aria-hidden="true">2.1.{i + 1}</span><strong><LangText text={item} /></strong></li>)}
+                  {site.scopeLabels.map((item, i) => <li key={item}><span className="dr-file-no" aria-hidden="true">2.1.{i + 1}</span><strong><LangText text={item} /></strong></li>)}
                 </ol>
               </div>
               <div className="dr-sub-pair">
                 <div id="asset" className="dr-sub">
-                  <DocBar no="2.2" name="สิ่งที่ต้อง build" />
-                  <h3>สิ่งที่ต้อง build</h3>
-                  <p>{site.asset}</p>
+                  <DocBar no="2.2" name="สิ่งที่จะได้" />
+                  <h3>สิ่งที่จะได้</h3>
+                  <ul className="plain-list">{pseoService.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
                 <div id="fit" className="dr-sub">
-                  <DocBar no="2.3" name="fit ตอนนี้" />
-                  <h3>fit ตอนนี้</h3>
-                  <p>{site.fit}</p>
+                  <DocBar no="2.3" name="ยังไม่อ้าง" />
+                  <h3>สิ่งที่เรายังไม่อ้าง</h3>
+                  <ul className="plain-list">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
               </div>
             </Doc>
@@ -125,13 +126,13 @@ export default function HomePage() {
             <section id="flow" className="dr-doc dr-flow" aria-labelledby="flow-title">
               <DocBar no="3.0" name="ขั้นตอน" />
               <div className="dr-doc-body">
-                <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+                <h2 id="flow-title">เริ่มอย่างไร</h2>
                 <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
               </div>
             </section>
 
             <Doc id="readiness" no="4.0" name="สถานะ" labelledBy="dr-status" className="dr-status">
-              <h2 id="dr-status">สถานะที่พูดได้ตรง ๆ</h2>
+              <h2 id="dr-status">ตอนนี้อยู่ขั้นไหน</h2>
               <p className="dr-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
               <div className="readiness-note">
                 <strong>{readiness.label}</strong>
@@ -141,7 +142,7 @@ export default function HomePage() {
               </div>
             </Doc>
 
-            <footer className="site-footer dr-footer"><span className="dr-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+            <footer className="site-footer dr-footer"><span className="dr-footer-name"><SiteMark className="site-mark-sm" />{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
           </div>
         </div>
       </main>
