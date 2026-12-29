@@ -16,7 +16,20 @@ describe('home page', () => {
   it('renders the promise, scope, readiness and the no-intake notice', () => {
     const html = renderToString(<HomePage />);
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
-    expect(site.scopeLabels).toHaveLength(site.scope.length);
+    // Each Thai label on the page stands for the share card topic at the same place: change them together.
+    const pairs = [
+      ['M&A', 'M&A'],
+      ['Valuation', 'การประเมินมูลค่า'],
+      ['Due diligence', 'Due diligence'],
+      ['Fundraising', 'การระดมทุน'],
+      ['Restructuring', 'การปรับโครงสร้างกิจการ'],
+    ];
+    expect(site.scope.map((topic, index) => [topic, site.scopeLabels[index]])).toEqual(pairs);
+    for (const list of [site.scope, site.scopeLabels] as const) {
+      expect(list).toHaveLength(pairs.length);
+      expect(new Set<string>(list).size).toBe(pairs.length);
+      for (const item of list) expect(item.trim()).not.toBe('');
+    }
     for (const item of site.scopeLabels) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain(esc(readinessCopy(site.status).label));
     expect(html).toContain('ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า');
@@ -39,7 +52,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('ยังไม่รับงานและไม่เก็บข้อมูลผ่านเว็บนี้');
+    expect(html).toContain('ยังไม่รับงาน และไม่มีแบบฟอร์มรับข้อมูลบนเว็บนี้');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -53,7 +66,7 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
-    expect(renderToString(<NotFound />)).toContain('href="/"');
+    expect(renderToString(<NotFound />).match(/<main[\s\S]*<\/main>/)?.[0]).toContain('href="/"');
   });
 });
 
